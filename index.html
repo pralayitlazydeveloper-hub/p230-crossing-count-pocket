@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossing Count Pocket — Manual Pedestrian Crossing Tally</title>
+<meta name="description" content="A browser-based practice tally built with synthetic crossing clips described in text. Explore movement tally, interval tabs, group size guide and tally readback.">
+<meta name="theme-color" content="#FAF5F9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crossing Count Pocket — Manual Crossing Tally">
+<meta property="og:description" content="Illustrative five-minute practice tallies by direction and interval, with group-size marks and readback sums. Synthetic examples only.">
+<meta property="og:site_name" content="Crossing Count Pocket">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233F1D2B'/%3E%3Crect x='10' y='20' width='44' height='26' rx='3' fill='%23FAF5F9'/%3E%3Cpath d='M18 20v26M28 20v26M38 20v26M48 20v26' stroke='%239D49D0' stroke-width='5'/%3E%3Cpath d='M16 12l4 6M26 12l4 6M36 12l4 6M46 12l4 6' stroke='%23FAF5F9' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>document.documentElement.className='js';</script>
+<style>
+:root{--bg:#FAF5F9;--ink:#3F1D2B;--accent:#9D49D0;--paper:#FFF9FC;--line:rgba(63,29,43,.16);--soft:rgba(157,73,208,.13);--muted:#6B4356;--accent-ink:#6D1FA3;--radius:14px;--shadow:0 16px 40px rgba(63,29,43,.10);--font:"Segoe UI",Inter,ui-sans-serif,system-ui,-apple-system,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(63,29,43,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(63,29,43,.035) 1px,transparent 1px);background-size:32px 32px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--accent-ink);outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}.skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:99}.skip:focus{left:12px;top:12px}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(250,245,249,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}.brand svg{width:38px;height:38px;flex:none}.brand small{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.nav{display:flex;align-items:center;gap:3px}.nav a{padding:9px 11px;border-radius:9px;font-size:.84rem;font-weight:600;color:var(--muted)}.nav a:hover{background:var(--soft);color:var(--ink)}.nav .nav-cta{background:var(--ink);color:#fff;padding:10px 15px}.nav .nav-cta:hover{background:var(--accent-ink)}
+.menu-btn{display:none;border:1px solid var(--line);background:var(--paper);padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer}
+.hero{padding:64px 0 50px}.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:46px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-ink)}.eyebrow::before{content:"";width:24px;height:2px;background:var(--accent)}
+h1{font-size:clamp(2.4rem,5vw,4.2rem);line-height:1.04;letter-spacing:-.05em;margin:18px 0 16px;font-weight:800}h1 em{font-style:normal;color:var(--accent-ink)}
+.lede{font-size:1.04rem;max-width:37ch;color:var(--muted);margin:0 0 26px}
+.actions{display:flex;gap:11px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:700;font-size:.92rem;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent-ink);color:#fff;box-shadow:0 10px 24px rgba(157,73,208,.28)}.btn-secondary{background:transparent;border-color:var(--line)}.btn-secondary:hover{background:var(--paper)}
+.meta-strip{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}.meta-strip strong{display:block;font-size:1.2rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.paper-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;transform:perspective(1000px) rotateY(-3deg)}
+.paper-card svg{width:100%;height:auto;display:block;border-radius:10px}.paper-card-top{display:flex;justify-content:space-between;gap:12px;font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--muted);padding:0 4px 9px}
+.section{padding:58px 0;scroll-margin-top:82px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap;margin-bottom:24px}
+.section-index{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--accent-ink)}h2{font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.04em;line-height:1.1;margin:8px 0 0}
+.section-note{max-width:48ch;color:var(--muted);font-size:.93rem;margin:0}
+.period-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.period-card{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--accent);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.period-card h3{margin:0 0 6px;font-size:1.05rem}.period-card .time{font-weight:800;color:var(--accent-ink);font-variant-numeric:tabular-nums}.period-card p{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+.workspace{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,.58fr);gap:20px;align-items:stretch}
+.controls,.result{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);min-width:0}
+.controls h3,.result h3{margin:0 0 5px;font-size:1.02rem}.hint{margin:0 0 18px;font-size:.85rem;color:var(--muted)}
+.choice-list{display:grid;gap:9px}.choice{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;min-width:0}
+.choice:hover{transform:translateX(3px);border-color:var(--accent-ink)}.choice[aria-pressed="true"]{border-color:var(--accent-ink);background:var(--soft);box-shadow:inset 3px 0 0 var(--accent-ink)}
+.choice .num{font-size:.68rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;width:34px;flex:none;text-align:center}.choice .txt{font-weight:700;font-size:.9rem;min-width:0}.choice .sub{display:block;font-weight:500;color:var(--muted);font-size:.74rem}.choice .tick{margin-left:auto;color:var(--accent-ink);font-weight:800;opacity:0}.choice[aria-pressed="true"] .tick{opacity:1}
+.dir-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.dir-btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 10px;cursor:pointer;text-align:center;transition:transform .18s,border-color .18s,background .18s;min-width:0}
+.dir-btn:hover{transform:translateY(-2px);border-color:var(--accent-ink)}.dir-btn[aria-pressed="true"]{background:var(--soft);border-color:var(--accent-ink);box-shadow:inset 0 0 0 2px var(--soft)}
+.dir-btn .arrow{display:block;font-size:1.5rem;line-height:1;color:var(--accent-ink)}.dir-btn .name{display:block;font-weight:800;font-size:.88rem;margin-top:5px}.dir-btn .sub{display:block;font-size:.7rem;color:var(--muted)}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.action-row button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer}.action-row button:hover{background:var(--soft)}.action-row button.danger{border-color:rgba(155,36,60,.45);color:#8E2438}.action-row button.danger:hover{background:rgba(210,81,106,.12)}
+.result{position:relative;display:flex;flex-direction:column}.result::after{content:"";position:absolute;inset:0;border-radius:var(--radius);border:2px solid var(--accent-ink);pointer-events:none;opacity:0;transform:scale(.98)}.result.flash::after{animation:frame .6s ease-out}@keyframes frame{0%{opacity:.8;transform:scale(.98)}100%{opacity:0;transform:scale(1)}}
+.result-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:11px;margin-bottom:14px}
+.result-label{font-size:.65rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.status-pill{font-size:.7rem;font-weight:800;background:var(--soft);padding:5px 10px;border-radius:999px;white-space:nowrap}.status-pill.changed{background:var(--accent-ink);color:#fff}
+.visual{flex:1;min-height:230px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}.visual svg{width:100%;height:auto;max-height:300px;display:block}
+.readout{display:flex;flex-wrap:wrap;gap:7px 20px;margin-top:14px;font-size:.83rem;color:var(--muted)}.readout b{color:var(--ink);font-variant-numeric:tabular-nums}.readout .sep{color:rgba(63,29,43,.24)}
+.movement-section{position:relative}.movement-section::before{content:"";position:absolute;inset:28px 8px -10px;background:rgba(157,73,208,.12);border-radius:18px;z-index:-1;transform:rotate(-.7deg)}.movement-section .workspace{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:24px}.movement-section .result{box-shadow:0 22px 50px rgba(63,29,43,.14);border-color:rgba(157,73,208,.5);padding:28px}
+.tally-board{width:100%;display:grid;gap:8px}.tally-row{display:grid;grid-template-columns:118px minmax(0,1fr) 44px;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}.tally-row .dir{font-weight:800;font-size:.82rem}.tally-row .count{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;font-size:1.05rem}
+.tg{position:relative;display:inline-flex;gap:2px;margin-right:7px;padding:2px 1px;vertical-align:middle}.tg i{display:block;width:2.5px;height:17px;background:var(--ink);border-radius:2px}.tg::after{content:"";position:absolute;left:-1px;top:9px;width:16px;height:2.5px;background:var(--accent-ink);transform:rotate(-20deg);border-radius:2px}.tg.single::after{display:none}.tally-empty{color:var(--muted)}
+.sum-grid{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.sum-cell{background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px;text-align:center}.sum-cell span{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--muted)}.sum-cell b{display:block;font-size:1.5rem;font-variant-numeric:tabular-nums;margin-top:3px}.sum-total{grid-column:1/-1;background:var(--soft);border-color:var(--accent)}
+.site-footer{border-top:1px solid var(--line);background:rgba(63,29,43,.04);margin-top:48px}.footer-inner{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:32px 0;font-size:.82rem;color:var(--muted)}
+.js .reveal{opacity:0;transform:translateY(16px)}.js .reveal.in{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:30px}.paper-card{transform:none;max-width:620px}.workspace,.movement-section .workspace,.period-grid{grid-template-columns:minmax(0,1fr)}.controls,.result,.period-card,.hero-grid>*,.choice,.choice .txt{min-width:0}.nav{display:none;position:absolute;top:70px;left:0;right:0;background:var(--bg);flex-direction:column;align-items:stretch;padding:12px 20px 18px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{padding:11px 12px}.menu-btn{display:block}}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}.hero{padding:40px 0 32px}.section{padding:42px 0}h1{font-size:2.4rem}.actions{flex-direction:column;align-items:stretch}.btn{justify-content:center}.controls,.result{padding:17px}.tally-row{grid-template-columns:92px minmax(0,1fr) 38px;gap:7px;padding:9px}.status-pill{white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.js .reveal{opacity:1!important;transform:none!important}.result.flash::after{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner">
+ <a class="brand" href="#top">
+  <svg viewBox="0 0 64 64" role="img" aria-label="Crossing Count Pocket tally logo"><rect width="64" height="64" rx="12" fill="#3F1D2B"/><rect x="10" y="20" width="44" height="26" rx="3" fill="#FAF5F9"/><path d="M18 20v26M28 20v26M38 20v26M48 20v26" stroke="#9D49D0" stroke-width="5"/><path d="M16 12l4 6M26 12l4 6M36 12l4 6M46 12l4 6" stroke="#FAF5F9" stroke-width="3" stroke-linecap="round"/></svg>
+  <span>Crossing Count <small>P230 · practice tally</small></span>
+ </a>
+ <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+ <nav class="nav" id="nav" aria-label="Primary">
+  <a href="#movement-tally">Movement Tally</a><a href="#observation-period">Observation Period</a><a href="#interval-tabs">Interval Tabs</a>
+  <a href="#group-size-guide">Group Size Guide</a><a href="#tally-readback">Tally Readback</a>
+  <a class="nav-cta" href="#movement-tally">Explore Movement Tally</a>
+ </nav>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap hero-grid">
+ <div class="reveal in">
+  <span class="eyebrow">Mobility &amp; public infrastructure</span>
+  <h1>Manual tracking sheet for <em>pedestrian crossing</em> observations.</h1>
+  <p class="lede">A browser-based practice tally built with synthetic crossing clips described in text, kept on a paper-style sheet for volunteer street observers and workshop facilitators.</p>
+  <div class="actions"><a class="btn btn-primary" href="#movement-tally">Explore Movement Tally →</a><a class="btn btn-secondary" href="#interval-tabs">See Interval Tabs →</a></div>
+  <div class="meta-strip"><div><strong>4</strong>directions</div><div><strong>3</strong>five-minute periods</div><div><strong>1</strong>sheet per interval</div></div>
+ </div>
+ <div class="paper-card reveal in" role="img" aria-label="Pencil tick marks beside a hand-drawn crosswalk grid">
+  <div class="paper-card-top"><span>Tally sheet · P230</span><span>Synthetic examples · text only</span></div>
+  <svg viewBox="0 0 520 330" aria-hidden="true">
+   <rect width="520" height="330" fill="#FFF9FC"/>
+   <path d="M36 296L120 34M84 296L168 34M132 296L216 34M180 296L264 34" stroke="rgba(63,29,43,.12)" stroke-width="2"/>
+   <g stroke="#3F1D2B" stroke-width="5" stroke-linecap="round">
+    <path d="M52 292l14-84M78 292l14-84M104 292l14-84M130 292l14-84M70 262l66-16"/>
+    <path d="M168 292l14-84M194 292l14-84M220 292l14-84M182 262l66-16"/>
+    <path d="M272 292l14-84M298 292l14-84M286 262l66-14"/>
+   </g>
+   <text x="36" y="318" font-size="11" font-weight="800" fill="#6D1FA3" font-family="sans-serif">PENCIL TICKS · PRACTICE ONLY</text>
+   <g>
+    <rect x="360" y="58" width="126" height="196" rx="6" fill="#fff" stroke="#3F1D2B" stroke-width="3"/>
+    <path d="M374 84h98M374 118h98M374 152h98M374 186h98" stroke="#9D49D0" stroke-width="16"/>
+    <path d="M423 48v220" stroke="#3F1D2B" stroke-width="3" stroke-dasharray="8 7"/>
+    <circle cx="423" cy="128" r="17" fill="none" stroke="#6D1FA3" stroke-width="4"/>
+    <path d="M423 111v34M408 128h30" stroke="#6D1FA3" stroke-width="4"/>
+   </g>
+   <text x="316" y="282" font-size="10" font-weight="800" fill="#6D1FA3" font-family="sans-serif">CROSSWALK GRID</text>
+  </svg>
+ </div>
+</div></section>
+
+<section class="section movement-section" id="movement-tally"><div class="wrap">
+ <div class="section-head reveal"><div><span class="section-index">01 / Movement Tally</span><h2>Tally each crossing direction</h2></div><p class="section-note">Four direction buttons for the active interval. The last choice is labelled and its tick sheet sits beside the controls. Undo removes only the most recent tally.</p></div>
+ <div class="workspace">
+  <div class="controls reveal">
+   <h3>Direction tally</h3><p class="hint">Synthetic practice only — no live pedestrian tracking. Counts are kept per interval.</p>
+   <div class="dir-grid" id="dirButtons" role="group" aria-label="Crossing direction tally buttons"></div>
+   <div class="action-row"><button type="button" id="undoBtn">↩ Undo last tally</button></div>
+  </div>
+  <div class="result reveal" id="tallyResult"><div class="result-top"><span class="result-label">Result · tick sheet</span><span class="status-pill" id="tallyStatus">Period A · no tally yet</span></div>
+   <div class="visual"><div class="tally-board" id="tallyBoard" role="img" aria-label="Tick sheet by direction"></div></div>
+   <div class="readout"><span>Period: <b id="tallyPeriod">A</b></span><span class="sep">/</span><span>Last choice: <b id="lastDirReadout">none</b></span><span class="sep">/</span><span>Total in period: <b id="tallyTotal">0</b></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section" id="observation-period"><div class="wrap">
+ <div class="section-head reveal"><div><span class="section-index">02 / Observation Period</span><h2>When each five-minute example runs</h2></div><p class="section-note">A browser-based practice tally built with synthetic crossing clips described in text. Designed for volunteer street observers and workshop facilitators. Each example has a fixed start and end.</p></div>
+ <div class="period-grid">
+  <div class="period-card reveal"><div class="time">Period A · 09:00:00 – 09:04:59</div><h3>First example window</h3><p>Text clip: walkers cross in ones and twos. Tally only inside this window; the sheet resets its attention, not its saved counts, when you switch away.</p></div>
+  <div class="period-card reveal"><div class="time">Period B · 09:05:00 – 09:09:59</div><h3>Second example window</h3><p>Text clip: a small group crosses together. Count each figure once, in the direction of travel.</p></div>
+  <div class="period-card reveal"><div class="time">Period C · 09:10:00 – 09:14:59</div><h3>Third example window</h3><p>Text clip: mixed directions at the edges. Keep this sheet separate from Periods A and B.</p></div>
+ </div>
+</div></section>
+
+<section class="section" id="interval-tabs"><div class="wrap">
+ <div class="section-head reveal"><div><span class="section-index">03 / Interval Tabs</span><h2>Switch periods, keep counts separate</h2></div><p class="section-note">Three simulated five-minute periods. The active tab is labelled and its saved counts are restored when you return.</p></div>
+ <div class="workspace">
+  <div class="controls reveal"><h3>Simulated period</h3><p class="hint">Separate labelled region. Switching never merges or clears counts.</p><div class="choice-list" id="intervalChoices" role="group" aria-label="Interval period selection"></div></div>
+  <div class="result reveal" id="intervalResult"><div class="result-top"><span class="result-label">Result · active period</span><span class="status-pill" id="intervalStatus">Active period: A</span></div>
+   <div class="visual"><div class="sum-grid" id="intervalSummary" role="img" aria-label="Active interval summary"></div></div>
+   <div class="readout"><span>Active: <b id="intervalReadout">A</b></span><span class="sep">/</span><span>Window: <b id="intervalWindow">09:00–09:04</b></span><span class="sep">/</span><span>Saved total: <b id="intervalTotal">0</b></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section" id="group-size-guide"><div class="wrap">
+ <div class="section-head reveal"><div><span class="section-index">04 / Group Size Guide</span><h2>Marks for one to four figures</h2></div><p class="section-note">Sample illustrations with reference labels beside the preview. Choose a group size and the correct number of figures is shown.</p></div>
+ <div class="workspace">
+  <div class="controls reveal"><h3>Illustrated group</h3><p class="hint">Count figures, not groups, on the tally sheet.</p><div class="choice-list" id="groupChoices" role="group" aria-label="Group size selection"></div></div>
+  <div class="result reveal" id="groupResult"><div class="result-top"><span class="result-label">Result · group illustration</span><span class="status-pill" id="groupStatus">Group: 2 figures</span></div>
+   <div class="visual" id="groupVisual" role="img" aria-label="Group size illustration"></div>
+   <div class="readout"><span>Figures shown: <b id="groupCount">2</b></span><span class="sep">/</span><span>Tally marks to add: <b id="groupMarks">2</b></span><span class="sep">/</span><span>Reference: <b>one mark per figure</b></span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="section" id="tally-readback"><div class="wrap">
+ <div class="section-head reveal"><div><span class="section-index">05 / Tally Readback</span><h2>Sum the visible counts</h2></div><p class="section-note">Active-interval or all-interval readback with reference labels beside the preview. Counts clear only after an explicit reset.</p></div>
+ <div class="workspace">
+  <div class="controls reveal"><h3>Readback scope</h3><p class="hint">Choose what the summary adds up.</p><div class="choice-list" id="readbackChoices" role="group" aria-label="Readback scope selection"></div>
+   <div class="action-row"><button type="button" class="danger" id="resetBtn">Reset active interval</button></div>
+   <p class="hint" style="margin-top:10px">Reset is explicit and scoped to the visible readback. Undo in Movement Tally handles single mistakes.</p></div>
+  <div class="result reveal" id="readbackResult"><div class="result-top"><span class="result-label">Result · readback sums</span><span class="status-pill" id="readbackStatus">Scope: Active interval A</span></div>
+   <div class="visual"><div class="sum-grid" id="readbackGrid" role="img" aria-label="Readback sums by direction"></div></div>
+   <div class="readout"><span>Scope: <b id="readbackScope">Active interval</b></span><span class="sep">/</span><span>Visible total: <b id="readbackTotal">0</b></span><span class="sep">/</span><span>Directions in sum: <b>4</b></span></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer class="site-footer"><div class="wrap footer-inner">
+ <div><strong>Crossing Count Pocket · P230</strong> — Manual tracking sheet for pedestrian crossing observations. Category: Mobility and Public Infrastructure. Business Type: Mobility operations or public infrastructure planning service.</div>
+ <div>Developer: PRALAY PATIL · Tester: ANUSHKA-HR · Deployer: Nikhil Rajpande. Synthetic text examples only · no real-world live pedestrian tracking is provided.</div>
+</div></footer>
+
+<script>
+(function(){
+ "use strict";
+ var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ var dirs={
+  north:{label:"Northbound",arrow:"↑",sub:"toward top of grid"},
+  south:{label:"Southbound",arrow:"↓",sub:"toward bottom of grid"},
+  east:{label:"Eastbound",arrow:"→",sub:"toward right of grid"},
+  west:{label:"Westbound",arrow:"←",sub:"toward left of grid"}
+ };
+ var periods={
+  A:{label:"Period A",window:"09:00–09:04",range:"09:00:00–09:04:59"},
+  B:{label:"Period B",window:"09:05–09:09",range:"09:05:00–09:09:59"},
+  C:{label:"Period C",window:"09:10–09:14",range:"09:10:00–09:14:59"}
+ };
+ function emptyCounts(){return {north:0,south:0,east:0,west:0};}
+ var state={
+  counts:{A:emptyCounts(),B:emptyCounts(),C:emptyCounts()},
+  history:{A:[],B:[],C:[]},
+  active:"A",lastDir:null,group:2,readback:"active"
+ };
+ function q(s){return document.querySelector(s)}
+ function totalOf(c){return c.north+c.south+c.east+c.west;}
+ function tallyHTML(n){
+  if(n===0)return '<span class="tally-empty">—</span>';
+  var h="",full=Math.floor(n/5),rem=n%5,i;
+  for(i=0;i<full;i++){h+='<span class="tg">'+'<i></i>'.repeat(5)+'</span>';}
+  if(rem){h+='<span class="tg single">'+'<i></i>'.repeat(rem)+'</span>';}
+  return h;
+ }
+ function figuresSVG(n){
+  var startX=180-(n-1)*38,html='<rect width="360" height="190" fill="#FFF9FC"/><path d="M18 160h324" stroke="rgba(63,29,43,.25)" stroke-width="3"/>';
+  for(var i=0;i<n;i++){var x=startX+i*76;html+='<g stroke="#3F1D2B" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="'+x+'" cy="58" r="13" fill="#9D49D0" stroke="none"/><path d="M'+x+' 72v46M'+x+' 84l-18 16M'+x+' 84l18 16M'+x+' 118l-16 34M'+x+' 118l16 34"/></g>';}
+  html+='<text x="18" y="182" font-size="11" font-weight="800" fill="#6D1FA3" font-family="sans-serif">'+n+' FIGURE'+(n===1?"":"S")+' · '+n+' MARK'+(n===1?"":"S")+'</text>';
+  return '<svg viewBox="0 0 360 190" role="img" aria-label="'+n+' figures illustration">'+html+'</svg>';
+ }
+ function choices(el,items,key){
+  el.innerHTML=items.map(function(it,i){
+   var v=String(typeof it==="object"?it.value:it),l=typeof it==="object"?it.label:it,s=typeof it==="object"?it.sub:"";
+   return '<button type="button" class="choice" data-key="'+key+'" data-val="'+v+'" aria-pressed="'+(String(state[key])===v)+'"><span class="num">'+String(i+1).padStart(2,"0")+'</span><span class="txt">'+l+'<span class="sub">'+s+'</span></span><span class="tick" aria-hidden="true">✓</span></button>';
+  }).join("");
+ }
+ function flash(id){if(reduce)return;var el=q("#"+id);if(!el)return;el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");var p=el.querySelector(".status-pill");if(p){p.classList.add("changed");setTimeout(function(){p.classList.remove("changed")},600);}}
+ function renderDirs(){
+  q("#dirButtons").innerHTML=Object.keys(dirs).map(function(k){
+   var d=dirs[k];
+   return '<button type="button" class="dir-btn" data-dir="'+k+'" aria-pressed="'+(state.lastDir===k)+'" aria-label="Add one '+d.label+' crossing"><span class="arrow" aria-hidden="true">'+d.arrow+'</span><span class="name">'+d.label+'</span><span class="sub">'+d.sub+'</span></button>';
+  }).join("");
+ }
+ function renderTally(){
+  var c=state.counts[state.active];
+  q("#tallyBoard").innerHTML=Object.keys(dirs).map(function(k){
+   return '<div class="tally-row"><span class="dir">'+dirs[k].arrow+' '+dirs[k].label+'</span><span>'+tallyHTML(c[k])+'</span><span class="count">'+c[k]+'</span></div>';
+  }).join("");
+  q("#tallyStatus").textContent="Period "+state.active+(state.lastDir?(" · last: "+dirs[state.lastDir].label):" · no tally yet");
+  q("#tallyPeriod").textContent=state.active;
+  q("#lastDirReadout").textContent=state.lastDir?dirs[state.lastDir].label:"none";
+  q("#tallyTotal").textContent=totalOf(c);
+ }
+ function renderInterval(){
+  var c=state.counts[state.active];
+  q("#intervalSummary").innerHTML=Object.keys(dirs).map(function(k){return '<div class="sum-cell"><span>'+dirs[k].label+'</span><b>'+c[k]+'</b></div>';}).join("")+'<div class="sum-cell sum-total"><span>Period '+state.active+' total</span><b>'+totalOf(c)+'</b></div>';
+  q("#intervalStatus").textContent="Active period: "+state.active;
+  q("#intervalReadout").textContent=state.active;
+  q("#intervalWindow").textContent=periods[state.active].window;
+  q("#intervalTotal").textContent=totalOf(c);
+ }
+ function renderGroup(){
+  q("#groupVisual").innerHTML=figuresSVG(state.group);
+  q("#groupStatus").textContent="Group: "+state.group+" figure"+(state.group===1?"":"s");
+  q("#groupCount").textContent=state.group;
+  q("#groupMarks").textContent=state.group;
+ }
+ function visibleCounts(){
+  if(state.readback==="active")return state.counts[state.active];
+  var out=emptyCounts();["A","B","C"].forEach(function(p){Object.keys(out).forEach(function(k){out[k]+=state.counts[p][k];});});return out;
+ }
+ function renderReadback(){
+  var c=visibleCounts();
+  q("#readbackGrid").innerHTML=Object.keys(dirs).map(function(k){return '<div class="sum-cell"><span>'+dirs[k].label+'</span><b>'+c[k]+'</b></div>';}).join("")+'<div class="sum-cell sum-total"><span>Visible total</span><b>'+totalOf(c)+'</b></div>';
+  q("#readbackStatus").textContent=state.readback==="active"?("Scope: Active interval "+state.active):"Scope: All intervals";
+  q("#readbackScope").textContent=state.readback==="active"?"Active interval":"All intervals";
+  q("#readbackTotal").textContent=totalOf(c);
+  q("#resetBtn").textContent=state.readback==="active"?("Reset interval "+state.active):"Reset all intervals";
+ }
+ function renderAll(){renderDirs();renderTally();renderInterval();renderGroup();renderReadback();}
+ choices(q("#intervalChoices"),Object.keys(periods).map(function(k){return {value:k,label:periods[k].label,sub:periods[k].range};}),"active");
+ choices(q("#groupChoices"),[1,2,3,4].map(function(n){return {value:n,label:n+" figure"+(n===1?"":"s"),sub:"illustrated group"};}),"group");
+ choices(q("#readbackChoices"),[{value:"active",label:"Active interval",sub:"only the selected period"},{value:"all",label:"All intervals",sub:"A + B + C combined"}],"readback");
+ renderAll();
+ document.addEventListener("click",function(e){
+  var dirBtn=e.target.closest(".dir-btn");
+  if(dirBtn){
+   var d=dirBtn.getAttribute("data-dir");
+   state.counts[state.active][d]++;state.history[state.active].push(d);state.lastDir=d;
+   renderDirs();renderTally();renderInterval();renderReadback();flash("tallyResult");return;
+  }
+  if(e.target.closest("#undoBtn")){
+   var h=state.history[state.active];
+   if(h.length){var last=h.pop();state.counts[state.active][last]--;state.lastDir=h.length?h[h.length-1]:null;}
+   renderDirs();renderTally();renderInterval();renderReadback();flash("tallyResult");return;
+  }
+  var b=e.target.closest(".choice");
+  if(b){
+   var key=b.getAttribute("data-key"),v=b.getAttribute("data-val");
+   state[key]=key==="group"?Number(v):v;
+   Array.prototype.forEach.call(document.querySelectorAll('.choice[data-key="'+key+'"]'),function(x){x.setAttribute("aria-pressed",String(x===b));});
+   if(key==="active"){renderTally();renderInterval();renderReadback();flash("intervalResult");}
+   if(key==="group"){renderGroup();flash("groupResult");}
+   if(key==="readback"){renderReadback();flash("readbackResult");}
+   return;
+  }
+  if(e.target.closest("#resetBtn")){
+   if(state.readback==="active"){state.counts[state.active]=emptyCounts();state.history[state.active]=[];if(state.active==="A")state.lastDir=null;}
+   else{["A","B","C"].forEach(function(p){state.counts[p]=emptyCounts();state.history[p]=[];});state.lastDir=null;}
+   renderDirs();renderTally();renderInterval();renderReadback();flash("readbackResult");
+  }
+ });
+ var mb=q("#menuBtn"),nav=q("#nav");mb.addEventListener("click",function(){var o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",String(o));});nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("open");mb.setAttribute("aria-expanded","false");}});
+ var rev=document.querySelectorAll(".reveal:not(.in)");if("IntersectionObserver" in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.12});rev.forEach(function(el){io.observe(el);});}else{rev.forEach(function(el){el.classList.add("in");});}
+})();
+</script>
+</body>
+</html>
